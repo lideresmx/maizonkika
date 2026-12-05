@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Kika | Edecanes, promotores y staff para eventos</title>
+<meta name="description" content="Agencia de edecanes, promotores y activaciones BTL para marcas y eventos corporativos en México.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{gold:{DEFAULT:'#B8924A',light:'#D9BB7F',dark:'#8E6D2E'},ink:'#000'}}}}
+</script>
+<style>
+html{scroll-behavior:smooth}
+.card-img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.talent:hover .card-img{transform:scale(1.07)}
+.btn-gold{background:#B8924A;color:#000;transition:background .25s,transform .25s}
+.btn-gold:hover{background:#D9BB7F;transform:translateY(-2px)}
+.btn-dark{background:#000;color:#fff;transition:background .25s,transform .25s}
+.btn-dark:hover{background:#B8924A;color:#000;transform:translateY(-2px)}
+.field{width:100%;border:1px solid #e5e5e5;padding:.75rem 1rem;font-size:.95rem;background:#fff;transition:border-color .2s,box-shadow .2s}
+.field:focus{outline:none;border-color:#B8924A;box-shadow:0 0 0 3px rgba(184,146,74,.2)}
+.chip{border:1px solid #d4d4d4;padding:.6rem 1rem;font-size:.9rem;font-weight:500;transition:all .2s}
+.chip:hover{border-color:#B8924A}
+.chip[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+.tab[aria-selected=true]{background:#000;color:#fff}
+.modal{display:none}.modal.open{display:flex}
+input[type=range]{accent-color:#B8924A}
+.marquee{animation:scroll 30s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-in{animation:rise .9s .1s both}
+@media (prefers-reduced-motion:reduce){.marquee,.hero-in{animation:none}html{scroll-behavior:auto}.card-img{transition:none}}
+:focus-visible{outline:2px solid #B8924A;outline-offset:2px}
+</style>
+</head>
+<body class="font-sans text-neutral-900 bg-white antialiased">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-neutral-200">
+  <nav class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between" aria-label="Principal">
+    <a href="#inicio" class="text-xl font-extrabold tracking-tight">Maison <span class="text-gold">Kika</span></a>
+    <ul class="hidden lg:flex gap-8 text-sm font-medium">
+      <li><a class="hover:text-gold transition" href="#servicios">Servicios</a></li>
+      <li><a class="hover:text-gold transition" href="#talento">Talento / Catálogo</a></li>
+      <li><a class="hover:text-gold transition" href="#casos">Casos de éxito</a></li>
+      <li><a class="hover:text-gold transition" href="#unete">Únete al equipo</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="#cotizar" class="btn-gold px-5 py-2.5 text-sm font-semibold hidden sm:inline-block">Cotizar evento</a>
+      <button id="menuBtn" class="lg:hidden p-2" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-neutral-200 bg-white px-5 py-4 space-y-3 text-sm font-medium">
+    <a class="block" href="#servicios">Servicios</a><a class="block" href="#talento">Talento / Catálogo</a>
+    <a class="block" href="#casos">Casos de éxito</a><a class="block" href="#unete">Únete al equipo</a>
+    <a class="btn-gold block text-center px-5 py-3 font-semibold" href="#cotizar">Cotizar evento</a>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- HERO -->
+<section class="relative bg-black text-white overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1800&q=80" alt="Conferencia corporativa con staff de recepción" class="absolute inset-0 w-full h-full object-cover opacity-45">
+  <div class="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent"></div>
+  <div class="relative max-w-7xl mx-auto px-5 py-24 md:py-36 hero-in">
+    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight max-w-3xl">Tu marca, impecable en cada evento.</h1>
+    <p class="mt-6 text-lg text-neutral-300 max-w-xl">Edecanes, promotores y staff bilingüe que representan a tu empresa con presencia, puntualidad y criterio. Cobertura en toda la República.</p>
+    <div class="mt-9 flex flex-col sm:flex-row gap-3">
+      <a href="#cotizar" class="btn-gold px-8 py-4 font-semibold text-center">Solicitar catálogo / cotizar</a>
+      <a href="#talento" class="border border-white/40 px-8 py-4 font-semibold text-center hover:bg-white hover:text-black transition">Ver talento</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRUEBA SOCIAL -->
+<section class="border-b border-neutral-200" aria-label="Clientes y métricas">
+  <div class="overflow-hidden py-8 border-b border-neutral-100">
+    <div class="marquee flex w-max gap-16 text-xl font-bold text-neutral-400 whitespace-nowrap px-8">
+      <span>MARCA UNO</span><span>Corporativo Norte</span><span>GRUPO ALFA</span><span>Bebidas del Valle</span><span>TECNOMEX</span><span>Banca Centro</span><span>AUTOMOTRIZ MX</span><span>Retail Plus</span>
+      <span>MARCA UNO</span><span>Corporativo Norte</span><span>GRUPO ALFA</span><span>Bebidas del Valle</span><span>TECNOMEX</span><span>Banca Centro</span><span>AUTOMOTRIZ MX</span><span>Retail Plus</span>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-5 py-14 grid sm:grid-cols-3 gap-10 text-center">
+    <div><p class="text-5xl font-extrabold text-gold" data-count="500" data-prefix="+">+500</p><p class="mt-2 text-neutral-600">eventos realizados</p></div>
+    <div><p class="text-5xl font-extrabold text-gold">32</p><p class="mt-2 text-neutral-600">estados con presencia nacional</p></div>
+    <div><p class="text-5xl font-extrabold text-gold" data-count="98" data-suffix="%">98%</p><p class="mt-2 text-neutral-600">de puntualidad en montaje y arranque</p></div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="max-w-7xl mx-auto px-5 py-20">
+  <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight max-w-2xl">Personal listo para representar a tu marca</h2>
+  <p class="mt-3 text-neutral-600 max-w-xl">Seleccionamos, capacitamos y coordinamos al equipo. Tú solo defines el objetivo del evento.</p>
+  <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5" id="serviceGrid"></div>
+</section>
+
+<!-- CATALOGO -->
+<section id="talento" class="bg-neutral-50 py-20">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Catálogo de talento</h2>
+    <p class="mt-3 text-neutral-600 max-w-xl">Selecciona los perfiles que te interesan y envíalos a cotización en un clic.</p>
+    <div class="mt-8 flex gap-2 overflow-x-auto pb-2" role="tablist" id="tabs"></div>
+    <div id="gallery" class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"></div>
+  </div>
+</section>
+
+<!-- CASOS -->
+<section id="casos" class="max-w-7xl mx-auto px-5 py-20">
+  <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Casos de éxito</h2>
+  <div class="mt-10 grid md:grid-cols-3 gap-5" id="cases"></div>
+</section>
+
+<!-- COTIZADOR EXPRESS -->
+<section class="bg-black text-white py-20" aria-labelledby="exTitle">
+  <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-5 gap-10">
+    <div class="lg:col-span-3 space-y-8">
+      <div><h2 id="exTitle" class="text-3xl md:text-4xl font-extrabold tracking-tight">Cotizador express</h2>
+      <p class="mt-2 text-neutral-400">Arma tu solicitud en 30 segundos. No mostramos precios aquí: te enviamos un presupuesto a medida.</p></div>
+      <div>
+        <p class="font-semibold mb-3">1. Tipo de perfil</p>
+        <div class="flex flex-wrap gap-2" id="exProfile"></div>
+      </div>
+      <div>
+        <label class="font-semibold flex justify-between" for="exQty"><span>2. Número de personas</span><span id="exQtyVal" class="text-gold">4</span></label>
+        <input id="exQty" type="range" min="1" max="20" value="4" class="w-full mt-3">
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div><label class="font-semibold block mb-3" for="exDays">3. Días del evento</label>
+          <input id="exDays" type="number" min="1" max="30" value="1" class="field text-black"></div>
+        <div><label class="font-semibold block mb-3" for="exCity">4. Ciudad</label>
+          <select id="exCity" class="field text-black"></select></div>
+      </div>
+    </div>
+    <aside class="lg:col-span-2 bg-white text-black p-7 self-start">
+      <h3 class="font-bold text-lg">Resumen de tu solicitud</h3>
+      <dl class="mt-5 space-y-3 text-sm">
+        <div class="flex justify-between border-b border-neutral-200 pb-2"><dt class="text-neutral-500">Perfil</dt><dd id="sP" class="font-semibold"></dd></div>
+        <div class="flex justify-between border-b border-neutral-200 pb-2"><dt class="text-neutral-500">Personas</dt><dd id="sQ" class="font-semibold"></dd></div>
+        <div class="flex justify-between border-b border-neutral-200 pb-2"><dt class="text-neutral-500">Días</dt><dd id="sD" class="font-semibold"></dd></div>
+        <div class="flex justify-between border-b border-neutral-200 pb-2"><dt class="text-neutral-500">Ciudad</dt><dd id="sC" class="font-semibold"></dd></div>
+        <div class="flex justify-between"><dt class="text-neutral-500">Jornadas totales</dt><dd id="sJ" class="font-semibold"></dd></div>
+      </dl>
+      <button id="exCta" class="btn-gold w-full mt-6 py-4 font-semibold">Recibir presupuesto en 15 min</button>
+    </aside>
+  </div>
+</section>
+
+<!-- FORM COTIZACION -->
+<section id="cotizar" class="max-w-3xl mx-auto px-5 py-20">
+  <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Cotización rápida</h2>
+  <p class="mt-3 text-neutral-600">Cuéntanos de tu evento y te respondemos por WhatsApp.</p>
+  <div id="selectedBox" class="hidden mt-6 border border-gold/50 bg-gold/5 p-4 text-sm"><span class="font-semibold">Perfiles seleccionados:</span> <span id="selectedList"></span></div>
+  <form id="quoteForm" class="mt-8 grid sm:grid-cols-2 gap-4" novalidate>
+    <input class="field" name="nombre" placeholder="Nombre" aria-label="Nombre" required autocomplete="name">
+    <input class="field" name="empresa" placeholder="Empresa" aria-label="Empresa" required autocomplete="organization">
+    <select class="field" name="tipo" aria-label="Tipo de evento" required>
+      <option value="">Tipo de evento</option><option>Congreso / Expo</option><option>Activación BTL</option><option>Degustación</option><option>Lanzamiento de producto</option><option>Evento corporativo</option><option>Otro</option>
+    </select>
+    <input class="field" name="ciudad" placeholder="Ciudad" aria-label="Ciudad" required>
+    <input class="field" type="date" name="fecha" aria-label="Fecha del evento" required>
+    <input class="field" type="number" min="1" name="cantidad" placeholder="Cantidad de personal" aria-label="Cantidad de personal" required>
+    <button class="btn-dark sm:col-span-2 py-4 font-semibold" type="submit">Enviar por WhatsApp</button>
+    <p id="quoteErr" class="sm:col-span-2 text-sm text-red-600 hidden">Completa todos los campos para continuar.</p>
+  </form>
+</section>
+
+<!-- RECLUTAMIENTO -->
+<section id="unete" class="bg-neutral-50 py-20">
+  <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">¿Quieres formar parte de nuestro staff?</h2>
+      <p class="mt-3 text-neutral-600">Buscamos personas profesionales y responsables para eventos en todo el país.</p>
+      <ul class="mt-8 space-y-5" id="reqList"></ul>
+      <button id="openCast" class="btn-dark mt-9 px-8 py-4 font-semibold">Postularme al casting</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80" alt="Equipo de staff en un evento" class="w-full aspect-[4/3] object-cover" loading="lazy">
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black text-neutral-400 pt-16 pb-28">
+  <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-4 gap-10 text-sm">
+    <div><p class="text-xl font-extrabold text-white">Maison <span class="text-gold">Kika</span></p><p class="mt-3">Promoción, edecanes y activaciones BTL en México.</p></div>
+    <div><p class="font-semibold text-white mb-3">Contacto</p><p>contacto@maisonkika.com</p><p>+52 55 0000 0000</p><p>Ciudad de México</p></div>
+    <div><p class="font-semibold text-white mb-3">Síguenos</p>
+      <a class="block hover:text-gold transition" href="#">Instagram</a><a class="block hover:text-gold transition" href="#">Facebook</a><a class="block hover:text-gold transition" href="#">LinkedIn</a></div>
+    <div><p class="font-semibold text-white mb-3">Legal y talento</p>
+      <a class="block hover:text-gold transition" href="#">Aviso de privacidad</a>
+      <a class="block hover:text-gold transition" href="#unete">Formulario de casting</a></div>
+  </div>
+  <p class="max-w-7xl mx-auto px-5 mt-12 text-xs">&copy; 2026 Maison Kika. Todos los derechos reservados.</p>
+</footer>
+
+<!-- BARRA FLOTANTE -->
+<div id="selBar" class="fixed bottom-0 inset-x-0 z-40 translate-y-full transition-transform duration-300 bg-black text-white border-t-2 border-gold">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+    <p><span id="selCount" class="text-gold font-extrabold text-xl">0</span> <span id="selLabel">perfiles seleccionados</span></p>
+    <div class="flex gap-2">
+      <button id="selClear" class="px-4 py-2.5 text-sm border border-white/30 hover:bg-white hover:text-black transition">Limpiar</button>
+      <button id="selSend" class="btn-gold px-5 py-2.5 text-sm font-semibold">Enviar a cotización</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRESUPUESTO -->
+<div id="mQuote" class="modal fixed inset-0 z-50 bg-black/70 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mqT">
+  <div class="bg-white w-full max-w-md p-7 relative max-h-full overflow-auto">
+    <button class="absolute top-3 right-4 text-2xl" data-close aria-label="Cerrar">&times;</button>
+    <h3 id="mqT" class="text-xl font-bold">Recibe tu presupuesto en 15 min</h3>
+    <p id="mqSummary" class="mt-2 text-sm text-neutral-600"></p>
+    <form id="mqForm" class="mt-5 space-y-3" novalidate>
+      <input class="field" name="nombre" placeholder="Nombre" aria-label="Nombre" required>
+      <input class="field" type="email" name="correo" placeholder="Correo corporativo" aria-label="Correo corporativo" required>
+      <input class="field" type="tel" name="wa" placeholder="WhatsApp (10 dígitos)" aria-label="WhatsApp" required>
+      <p id="mqErr" class="text-sm text-red-600 hidden">Revisa tu nombre, un correo válido y un WhatsApp de 10 dígitos.</p>
+      <button class="btn-gold w-full py-3.5 font-semibold" type="submit">Solicitar presupuesto</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL CASTING -->
+<div id="mCast" class="modal fixed inset-0 z-50 bg-black/70 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mcT">
+  <div class="bg-white w-full max-w-lg p-7 relative max-h-full overflow-auto">
+    <button class="absolute top-3 right-4 text-2xl" data-close aria-label="Cerrar">&times;</button>
+    <h3 id="mcT" class="text-xl font-bold">Postulación a casting</h3>
+    <form id="castForm" class="mt-5 grid grid-cols-2 gap-3" novalidate>
+      <input class="field col-span-2" name="nombre" placeholder="Nombre completo" aria-label="Nombre completo" required>
+      <input class="field" type="number" min="18" max="60" name="edad" placeholder="Edad" aria-label="Edad" required>
+      <input class="field" name="estatura" placeholder="Estatura (m)" aria-label="Estatura" required>
+      <input class="field col-span-2" name="ciudad" placeholder="Ciudad" aria-label="Ciudad" required>
+      <input class="field col-span-2" name="ig" placeholder="Instagram o portafolio" aria-label="Instagram o portafolio" required>
+      <div class="col-span-2">
+        <label for="photos" class="block border-2 border-dashed border-neutral-300 hover:border-gold transition p-6 text-center cursor-pointer text-sm">
+          <span class="font-semibold">Sube 3 fotografías</span><br><span class="text-neutral-500">Rostro y cuerpo completo (JPG o PNG)</span>
+        </label>
+        <input id="photos" type="file" accept="image/*" multiple class="sr-only">
+        <div id="preview" class="grid grid-cols-3 gap-2 mt-3"></div>
+      </div>
+      <p id="castMsg" class="col-span-2 text-sm hidden"></p>
+      <button class="btn-gold col-span-2 py-3.5 font-semibold" type="submit">Enviar postulación</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const WA='5215500000000'; // reemplaza con el número real
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ico=d=>`<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${d}</svg>`;
+const wa=t=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank','noopener');
+
+/* Menú */
+$('#menuBtn').onclick=e=>{const m=$('#mobileMenu');m.classList.toggle('hidden');e.currentTarget.setAttribute('aria-expanded',!m.classList.contains('hidden'))};
+$$('#mobileMenu a').forEach(a=>a.onclick=()=>$('#mobileMenu').classList.add('hidden'));
+
+/* Servicios */
+const services=[
+ ['Edecanes AAA / AA','Imagen y protocolo para recepciones, lanzamientos y eventos de alto nivel.','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'],
+ ["Gio's y promotores",'Equipos que conectan con tu público y cumplen objetivos de venta o registro.','<path d="M3 11l18-7v16L3 13z"/><path d="M7 14v5"/>'],
+ ['Activaciones BTL y degustaciones','Ejecución en punto de venta, calle y centros comerciales con reporte de resultados.','<path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/>'],
+ ['Staff para congresos y expos','Registro, módulos, logística y atención a asistentes, con personal bilingüe.','<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M8 14h8"/>']];
+$('#serviceGrid').innerHTML=services.map(s=>`<article class="group border border-neutral-200 p-7 hover:border-gold hover:-translate-y-1 hover:shadow-xl transition duration-300">
+ <div class="text-gold">${ico(s[2])}</div><h3 class="mt-5 font-bold text-lg">${s[0]}</h3><p class="mt-2 text-sm text-neutral-600">${s[1]}</p></article>`).join('');
+
+/* Catálogo */
+const cats=['Todos','Edecanes AAA','Promotores BTL','Staff Eventos'];
+const IMG=(id)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&h=800&q=80`;
+const talent=[
+ {n:'Valeria M.',c:'Edecanes AAA',city:'CDMX',lang:'ES / EN',h:'1.74 m',i:'photo-1573496359142-b8d87734a5a2'},
+ {n:'Daniela R.',c:'Edecanes AAA',city:'Monterrey',lang:'ES / EN / FR',h:'1.72 m',i:'photo-1580489944761-15a19d654956'},
+ {n:'Ximena T.',c:'Edecanes AAA',city:'Guadalajara',lang:'ES / EN',h:'1.70 m',i:'photo-1494790108377-be9c29b29330'},
+ {n:'Andrés L.',c:'Promotores BTL',city:'CDMX',lang:'ES / EN',h:'1.80 m',i:'photo-1507003211169-0a1dd7228f2d'},
+ {n:'Mariana S.',c:'Promotores BTL',city:'Puebla',lang:'ES',h:'1.68 m',i:'photo-1438761681033-6461ffad8d80'},
+ {n:'Diego P.',c:'Staff Eventos',city:'Querétaro',lang:'ES / EN',h:'1.82 m',i:'photo-1560250097-0b93528c311a'},
+ {n:'Camila V.',c:'Staff Eventos',city:'Cancún',lang:'ES / EN / PT',h:'1.69 m',i:'photo-1534528741775-53994a69daeb'},
+ {n:'Mateo G.',c:'Promotores BTL',city:'Monterrey',lang:'ES / EN',h:'1.78 m',i:'photo-1519085360753-af0119f7cbe7'}];
+let filter='Todos'; const sel=new Set();
+$('#tabs').innerHTML=cats.map((c,i)=>`<button role="tab" aria-selected="${i==0}" class="tab shrink-0 px-5 py-2.5 text-sm font-semibold border border-neutral-300 hover:border-gold transition" data-c="${c}">${c}</button>`).join('');
+$$('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.c;$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));renderGallery()});
+function renderGallery(){
+ $('#gallery').innerHTML=talent.map((t,idx)=>({...t,idx})).filter(t=>filter==='Todos'||t.c===filter).map(t=>`
+ <article class="talent group relative aspect-[3/4] overflow-hidden bg-neutral-200">
+  <img class="card-img absolute inset-0 w-full h-full object-cover" src="${IMG(t.i)}" alt="Perfil de ${t.n}" loading="lazy" onerror="this.style.display='none'">
+  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+  <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+   <span class="bg-white text-black px-2 py-1">${t.city}</span><span class="bg-gold text-black px-2 py-1">${t.lang}</span></div>
+  <div class="absolute bottom-0 inset-x-0 p-3 md:p-4 text-white">
+   <p class="font-bold">${t.n}</p><p class="text-xs text-neutral-300">${t.c} &middot; ${t.h}</p>
+   <button data-i="${t.idx}" aria-pressed="${sel.has(t.idx)}" class="pick mt-3 w-full py-2.5 text-xs md:text-sm font-semibold transition ${sel.has(t.idx)?'bg-gold text-black':'bg-white text-black hover:bg-gold'}">${sel.has(t.idx)?'Perfil seleccionado':'Seleccionar perfil'}</button>
+  </div></article>`).join('');
+ $$('.pick').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);renderGallery();updateBar()});
+}
+function updateBar(){
+ $('#selCount').textContent=sel.size;
+ $('#selLabel').textContent=sel.size===1?'perfil seleccionado':'perfiles seleccionados';
+ $('#selBar').classList.toggle('translate-y-full',sel.size===0);
+}
+$('#selClear').onclick=()=>{sel.clear();renderGallery();updateBar();updateSelected()};
+$('#selSend').onclick=()=>{updateSelected();$('#cotizar').scrollIntoView({behavior:'smooth'})};
+function selectedNames(){return [...sel].map(i=>talent[i].n)}
+function updateSelected(){
+ const box=$('#selectedBox');box.classList.toggle('hidden',sel.size===0);
+ $('#selectedList').textContent=selectedNames().join(', ');
+}
+
+/* Casos */
+const cases=[['photo-1505373877841-8d25f7d46678','Congreso nacional de tecnología','120 staff en 3 días, registro y atención bilingüe.'],
+ ['photo-1492684223066-81342ee5ff30','Lanzamiento de bebida','Activación en 12 ciudades con reporte diario.'],
+ ['photo-1475721027785-f74eccf877e2','Expo industrial','Módulos y guías para 40 mil asistentes.']];
+$('#cases').innerHTML=cases.map(c=>`<article class="group overflow-hidden border border-neutral-200">
+ <div class="aspect-[4/3] overflow-hidden bg-neutral-200"><img class="card-img group-hover:scale-105 w-full h-full object-cover" src="https://images.unsplash.com/${c[0]}?auto=format&fit=crop&w=800&q=80" alt="${c[1]}" loading="lazy" onerror="this.style.display='none'"></div>
+ <div class="p-5"><h3 class="font-bold">${c[1]}</h3><p class="mt-1 text-sm text-neutral-600">${c[2]}</p></div></article>`).join('');
+
+/* Cotizador express */
+const profiles=['Edecán','Promotor','Supervisor'];
+const cities=['CDMX','Guadalajara','Monterrey','Puebla','Querétaro','Cancún','Otra ciudad'];
+let exP='Edecán';
+$('#exProfile').innerHTML=profiles.map((p,i)=>`<button type="button" class="chip text-black bg-white" aria-pressed="${i==0}" data-p="${p}">${p}</button>`).join('');
+$('#exCity').innerHTML=cities.map(c=>`<option>${c}</option>`).join('');
+$$('#exProfile .chip').forEach(b=>b.onclick=()=>{exP=b.dataset.p;$$('#exProfile .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));sum()});
+['exQty','exDays','exCity'].forEach(id=>$('#'+id).addEventListener('input',sum));
+function ex(){const q=+$('#exQty').value,d=Math.max(1,+$('#exDays').value||1);return{p:exP,q,d,c:$('#exCity').value,j:q*d}}
+function sum(){const e=ex();$('#exQtyVal').textContent=e.q;
+ $('#sP').textContent=e.p;$('#sQ').textContent=e.q;$('#sD').textContent=e.d;$('#sC').textContent=e.c;$('#sJ').textContent=e.j}
+function exText(){const e=ex();return `${e.q} ${e.p.toLowerCase()}${e.q>1?'s':''}, ${e.d} día${e.d>1?'s':''}, ${e.c}`}
+sum();
+
+/* Modales */
+const open=m=>{$(m).classList.add('open');document.body.style.overflow='hidden'};
+const closeAll=()=>{$$('.modal').forEach(m=>m.classList.remove('open'));document.body.style.overflow=''};
+$$('[data-close]').forEach(b=>b.onclick=closeAll);
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#exCta').onclick=()=>{$('#mqSummary').textContent='Tu solicitud: '+exText();$('#mqErr').classList.add('hidden');open('#mQuote')};
+$('#mqForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ const ok=f.get('nombre').trim()&&/^\S+@\S+\.\S+$/.test(f.get('correo'))&&f.get('wa').replace(/\D/g,'').length>=10;
+ $('#mqErr').classList.toggle('hidden',!!ok);if(!ok)return;
+ wa(`Hola, soy ${f.get('nombre')}. Solicito presupuesto: ${exText()}. Correo: ${f.get('correo')}. WhatsApp: ${f.get('wa')}.`);closeAll();e.target.reset()};
+
+/* Form cotización */
+$('#quoteForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ const ok=[...f.values()].every(v=>String(v).trim());$('#quoteErr').classList.toggle('hidden',ok);if(!ok)return;
+ let t=`Hola, soy ${f.get('nombre')} de ${f.get('empresa')}. Evento: ${f.get('tipo')} en ${f.get('ciudad')}, fecha ${f.get('fecha')}, ${f.get('cantidad')} personas.`;
+ if(sel.size)t+=` Perfiles de interés: ${selectedNames().join(', ')}.`;wa(t)};
+
+/* Reclutamiento */
+const reqs=[['Mayor de 18 años','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+ ['Disponibilidad de horario y viajes','<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+ ['Buena presentación y actitud de servicio','<path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/>'],
+ ['Inglés u otro idioma es un plus','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>']];
+$('#reqList').innerHTML=reqs.map(r=>`<li class="flex items-center gap-4"><span class="text-gold">${ico(r[1])}</span><span>${r[0]}</span></li>`).join('');
+$('#openCast').onclick=()=>open('#mCast');
+let files=[];
+$('#photos').onchange=e=>{files=[...e.target.files].slice(0,3);
+ $('#preview').innerHTML=files.map(f=>`<img class="aspect-[3/4] object-cover w-full" alt="Vista previa" src="${URL.createObjectURL(f)}">`).join('')};
+$('#castForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),m=$('#castMsg');m.classList.remove('hidden');
+ const ok=['nombre','edad','estatura','ciudad','ig'].every(k=>String(f.get(k)).trim());
+ if(!ok){m.className='col-span-2 text-sm text-red-600';m.textContent='Completa todos los campos.';return}
+ if(files.length!==3){m.className='col-span-2 text-sm text-red-600';m.textContent='Sube exactamente 3 fotografías.';return}
+ /* Aquí conecta tu backend (fetch con FormData y los 3 archivos) */
+ m.className='col-span-2 text-sm text-green-700';m.textContent='Postulación recibida. Te contactaremos si tu perfil encaja.';
+ e.target.reset();files=[];$('#preview').innerHTML=''};
+
+/* Contadores */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+ const el=en.target,end=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';let n=0;
+ const step=()=>{n+=Math.ceil(end/40);if(n>=end)n=end;el.textContent=pre+n+suf;if(n<end)requestAnimationFrame(step)};step()}),{threshold:.6});
+$$('[data-count]').forEach(el=>io.observe(el));
+
+renderGallery();
+</script>
+</body>
+</html>
